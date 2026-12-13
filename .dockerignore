@@ -1,10 +1,10 @@
 # Only the clinic_management app and the front end source are needed in the image build context.
 *
-!project_files/apps/clinic_management
-!project_files/clinic_preview
-project_files/clinic_preview/node_modules
-project_files/clinic_preview/dist
-project_files/clinic_preview/public/report-assets
-project_files/clinic_preview/*.log
+!apps/clinic_management
+!frontend
+frontend/node_modules
+frontend/dist
+frontend/public/report-assets
+frontend/*.log
 **/__pycache__
 **/*.pyc

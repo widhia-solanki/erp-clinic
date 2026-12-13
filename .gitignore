@@ -6,3 +6,8 @@ node_modules/
 dist/
 __pycache__/
 *.py[cod]
+/frontend/public/report-assets/
+/apps/clinic_management/clinic_management/public/clinic/
+/tmp/
+*.egg-info/
+.DS_Store

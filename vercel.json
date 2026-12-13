@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "cd project_files/clinic_preview && npm ci",
-  "buildCommand": "cd project_files/clinic_preview && npm run build",
-  "outputDirectory": "project_files/clinic_preview/dist",
+  "installCommand": "cd frontend && npm ci",
+  "buildCommand": "cd frontend && npm run build",
+  "outputDirectory": "frontend/dist",
   "cleanUrls": true,
   "headers": [
     {

@@ -1,8 +1,0 @@
-India Setup
-
-This deployment is intended for imaging diagnostic centres operating across India.
-
-Payments
-
-We will use Razorpay APIs for payment collection, refunds, payment links, UPI, cards, net banking, wallets, and payment status reconciliation.
-

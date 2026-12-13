@@ -1,4 +1,4 @@
-# Clinic Management: slim Frappe stack (docs/PLAN.md section 6).
+# Clinic Management: slim Frappe stack.
 # Works the same on Windows (Docker Desktop + WSL 2), macOS and Linux:
 #   docker compose up -d        then open http://localhost:8080
 name: myerp-clinic

@@ -6,7 +6,7 @@ Open-source clinic management software built with Frappe and Vue. Manage patient
 
 ## Clinic workspace
 
-![Patient registry with four fictional records and the clinic navigation](docs/clinic-patients.png)
+![Patient registry with four fictional records and the clinic navigation](docs/screenshots/clinic-patients.png)
 
 All screenshots use fictional records.
 
@@ -15,9 +15,9 @@ All screenshots use fictional records.
 
 | Appointment scheduling | Written reports |
 | --- | --- |
-| ![Appointment list with status filters](docs/clinic-appointments.png) | ![Written reports with authorization status](docs/clinic-reports.png) |
+| ![Appointment list with status filters](docs/screenshots/clinic-appointments.png) | ![Written reports with authorization status](docs/screenshots/clinic-reports.png) |
 | **Report templates** | **Service and cost** |
-| ![Report template and letterhead workspace](docs/clinic-templates.png) | ![Service catalog with sample prices](docs/clinic-services.png) |
+| ![Report template and letterhead workspace](docs/screenshots/clinic-templates.png) | ![Service catalog with sample prices](docs/screenshots/clinic-services.png) |
 
 </details>
 
@@ -34,13 +34,19 @@ All screenshots use fictional records.
 | Analytics and summaries | Registration trends, owner-only revenue summaries, and printable visit and appointment summaries. |
 | Clinic administration | Owner, doctor and reception roles, doctor profiles linked to individual logins, clinic settings, and a dark mode preference. |
 
+## Repository layout
+
+- [frontend](frontend/) contains the Vue interface, build scripts and browser tests.
+- [apps/clinic_management](apps/clinic_management/) contains the Frappe app, report assets and backend tests.
+- [docs](docs/) contains the setup and reporting guides and screenshots.
+
 ## Run locally
 
 1. Copy `.env.example` to `.env` and set unique values for `ADMIN_PASSWORD` and `DB_ROOT_PASSWORD`.
 2. Run `docker compose up -d` from the repository root.
 3. Open [the clinic workspace](http://localhost:8080/clinic) and sign in as `Administrator` using the password you set.
 
-See the [setup guide](project_files/README.myerp.md), [backend documentation](project_files/docs/BACKEND.md), and [report builder guide](project_files/docs/REPORT-BUILDER.md) for more details.
+See the [setup guide](docs/SETUP.md), [backend documentation](docs/BACKEND.md), and [report builder guide](docs/REPORT-BUILDER.md) for more details.
 
 ## License
 

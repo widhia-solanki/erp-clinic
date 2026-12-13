@@ -3,13 +3,13 @@
 # modules, doctypes or migrate time.
 ARG FRAPPE_IMAGE_VERSION=v15.124.0
 
-# Stage 1: build the Vue front end (project_files/clinic_preview).
+# Stage 1: build the Vue front end (frontend).
 FROM node:22-alpine AS ui
 WORKDIR /ui
-COPY project_files/clinic_preview/package.json project_files/clinic_preview/package-lock.json ./
+COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
-COPY project_files/clinic_preview/ ./
-COPY project_files/apps/clinic_management/clinic_management/public/ /apps/clinic_management/clinic_management/public/
+COPY frontend/ ./
+COPY apps/clinic_management/clinic_management/public/ /apps/clinic_management/clinic_management/public/
 ENV CLINIC_BASE=/assets/clinic_management/clinic/
 RUN npm run build
 
@@ -26,7 +26,7 @@ RUN /home/frappe/frappe-bench/env/bin/python -m pip install --no-cache-dir "play
 USER frappe
 WORKDIR /home/frappe/frappe-bench
 
-COPY --chown=frappe:frappe project_files/apps/clinic_management apps/clinic_management
+COPY --chown=frappe:frappe apps/clinic_management apps/clinic_management
 COPY --chown=frappe:frappe --from=ui /ui/dist apps/clinic_management/clinic_management/public/clinic
 
 RUN ./env/bin/python -m pip install --no-cache-dir -e apps/clinic_management \
