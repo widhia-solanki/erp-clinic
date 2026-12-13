@@ -1,6 +1,8 @@
 # MyERP
 
-MyERP is a clinic management application for scheduling visits, managing patient records, and producing diagnostic reports. It runs on Frappe and uses a Vue interface built with Frappe UI.
+## About
+
+Open-source clinic management software built with Frappe and Vue. Manage patient records, appointments, service pricing, and referrals, and create diagnostic reports with reusable templates, PDF export, and doctor authorization.
 
 ## Clinic workspace
 
