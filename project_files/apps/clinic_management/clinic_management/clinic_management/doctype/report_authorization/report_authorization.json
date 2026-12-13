@@ -1,0 +1,88 @@
+{
+ "doctype": "DocType",
+ "name": "Report Authorization",
+ "module": "Clinic Management",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "field_order": [
+  "report",
+  "doctor",
+  "authorized_at",
+  "report_version",
+  "verification_id",
+  "signature_reference",
+  "pdf_reference",
+  "pdf_sha256",
+  "payload_json"
+ ],
+ "fields": [
+  {
+   "fieldname": "report",
+   "fieldtype": "Link",
+   "label": "Report",
+   "read_only": 1,
+   "options": "Clinic Report"
+  },
+  {
+   "fieldname": "doctor",
+   "fieldtype": "Link",
+   "label": "Doctor",
+   "read_only": 1,
+   "options": "Doctor"
+  },
+  {
+   "fieldname": "authorized_at",
+   "fieldtype": "Datetime",
+   "label": "Authorized At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "report_version",
+   "fieldtype": "Int",
+   "label": "Report Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "verification_id",
+   "fieldtype": "Data",
+   "label": "Verification Id",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "signature_reference",
+   "fieldtype": "Data",
+   "label": "Signature Reference",
+   "read_only": 1,
+   "hidden": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "pdf_reference",
+   "fieldtype": "Data",
+   "label": "Pdf Reference",
+   "read_only": 1,
+   "hidden": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "pdf_sha256",
+   "fieldtype": "Data",
+   "label": "Pdf Sha256",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payload_json",
+   "fieldtype": "Long Text",
+   "label": "Payload Json",
+   "read_only": 1,
+   "hidden": 1,
+   "permlevel": 1
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "allow_rename": 0
+}

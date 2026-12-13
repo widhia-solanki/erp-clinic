@@ -1,0 +1,88 @@
+{
+ "doctype": "DocType",
+ "name": "Report Signing Event",
+ "module": "Clinic Management",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "field_order": [
+  "action",
+  "doctor",
+  "report",
+  "actor",
+  "event_time",
+  "outcome",
+  "detail",
+  "ip_address"
+ ],
+ "fields": [
+  {
+   "fieldname": "action",
+   "fieldtype": "Data",
+   "label": "Action",
+   "read_only": 1
+  },
+  {
+   "fieldname": "doctor",
+   "fieldtype": "Link",
+   "label": "Doctor",
+   "read_only": 1,
+   "options": "Doctor"
+  },
+  {
+   "fieldname": "report",
+   "fieldtype": "Link",
+   "label": "Report",
+   "read_only": 1,
+   "options": "Clinic Report"
+  },
+  {
+   "fieldname": "actor",
+   "fieldtype": "Link",
+   "label": "Actor",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "event_time",
+   "fieldtype": "Datetime",
+   "label": "Event Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Data",
+   "label": "Outcome",
+   "read_only": 1
+  },
+  {
+   "fieldname": "detail",
+   "fieldtype": "Small Text",
+   "label": "Detail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "Ip Address",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Clinic Owner",
+   "read": 1
+  },
+  {
+   "role": "Clinic Doctor",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "allow_rename": 0
+}

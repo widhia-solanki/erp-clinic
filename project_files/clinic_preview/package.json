@@ -1,0 +1,33 @@
+{
+  "name": "clinic-preview",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "predev": "node scripts/sync-report-assets.mjs",
+    "prebuild": "node scripts/sync-report-assets.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "pretest": "node scripts/sync-report-assets.mjs",
+    "test:render": "node scripts/sync-report-assets.mjs && node tests/render-reports.mjs",
+    "test:workflow": "node tests/run-workflow.mjs"
+  },
+  "dependencies": {
+    "frappe-ui": "^1.0.2",
+    "vue": "^3.5.13",
+    "vue-router": "^4.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.0",
+    "@vitejs/plugin-vue": "^5.2.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "vite": "^6.0.0"
+  }
+}

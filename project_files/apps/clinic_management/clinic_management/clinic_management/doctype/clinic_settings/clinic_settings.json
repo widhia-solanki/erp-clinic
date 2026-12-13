@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-26 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "clinic_name",
+  "clinic_phone",
+  "clinic_email",
+  "column_break_contact",
+  "clinic_address",
+  "print_section",
+  "logo",
+  "report_header",
+  "column_break_print",
+  "report_footer",
+  "slots_section",
+  "opening_time",
+  "closing_time",
+  "slot_minutes",
+  "column_break_slots",
+  "break_start",
+  "break_end",
+  "report_layout",
+  "layout_revision",
+  "layout_history"
+ ],
+ "fields": [
+  {
+   "default": "My Clinic",
+   "description": "Used in {{ clinic }} in report templates.",
+   "fieldname": "clinic_name",
+   "fieldtype": "Data",
+   "label": "Clinic Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clinic_phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "clinic_email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "column_break_contact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clinic_address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "print_section",
+   "fieldtype": "Section Break",
+   "label": "Report header and footer"
+  },
+  {
+   "description": "Printed at the top of every report. Clinic name, address, phone and email are printed with it.",
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "description": "Optional line under the clinic name, for example registration number or tagline.",
+   "fieldname": "report_header",
+   "fieldtype": "Text Editor",
+   "label": "Header Text"
+  },
+  {
+   "fieldname": "column_break_print",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Printed at the bottom of every report page, for example timings or a disclaimer.",
+   "fieldname": "report_footer",
+   "fieldtype": "Text Editor",
+   "label": "Footer Text"
+  },
+  {
+   "fieldname": "slots_section",
+   "fieldtype": "Section Break",
+   "label": "Appointment slots"
+  },
+  {
+   "default": "09:00:00",
+   "fieldname": "opening_time",
+   "fieldtype": "Time",
+   "label": "Opening Time",
+   "reqd": 1
+  },
+  {
+   "default": "18:00:00",
+   "fieldname": "closing_time",
+   "fieldtype": "Time",
+   "label": "Closing Time",
+   "reqd": 1
+  },
+  {
+   "default": "30",
+   "fieldname": "slot_minutes",
+   "fieldtype": "Int",
+   "label": "Slot Length (minutes)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_slots",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "13:00:00",
+   "description": "Leave empty for no break.",
+   "fieldname": "break_start",
+   "fieldtype": "Time",
+   "label": "Break Start"
+  },
+  {
+   "default": "14:00:00",
+   "fieldname": "break_end",
+   "fieldtype": "Time",
+   "label": "Break End"
+  },
+  {
+   "fieldname": "report_layout",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "label": "Reusable Report Layout"
+  },
+  {
+   "fieldname": "layout_revision",
+   "fieldtype": "Int",
+   "label": "Layout Revision",
+   "read_only": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "layout_history",
+   "fieldtype": "Long Text",
+   "label": "Layout History",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-10-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Clinic Management",
+ "name": "Clinic Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Clinic Owner",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Clinic Doctor"
+  },
+  {
+   "read": 1,
+   "role": "Clinic Reception"
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

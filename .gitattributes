@@ -1,0 +1,4 @@
+# Keep LF endings on Windows checkouts so files copied into Linux containers work.
+* text=auto eol=lf
+*.png binary
+*.svg text eol=lf

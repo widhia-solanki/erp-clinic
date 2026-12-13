@@ -1,0 +1,241 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "REP-.#####",
+ "creation": "2026-10-26 00:00:00.000000",
+ "default_print_format": "Clinic Report",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "patient",
+  "patient_name",
+  "template",
+  "column_break_1",
+  "doctor",
+  "doctor_name",
+  "report_date",
+  "body_section",
+  "body",
+  "examination_name",
+  "report_time",
+  "accession_number",
+  "referring_doctor",
+  "verification_url",
+  "layout_snapshot",
+  "authorization_status",
+  "report_version",
+  "signed_by",
+  "authorized_at",
+  "authorization_record",
+  "revised_from",
+  "amended_by",
+  "amendment_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "label": "Patient",
+   "options": "Clinic Patient",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "patient.patient_name",
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Patient Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Template",
+   "options": "Report Template",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "doctor",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Doctor",
+   "options": "Doctor",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "doctor.doctor_name",
+   "fieldname": "doctor_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Doctor Name",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Report Date",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "body_section",
+   "fieldtype": "Section Break",
+   "label": "Report"
+  },
+  {
+   "description": "Leave empty on a new report to fill it from the template.",
+   "fieldname": "body",
+   "fieldtype": "Long Text",
+   "label": "Report"
+  },
+  {
+   "fieldname": "examination_name",
+   "fieldtype": "Data",
+   "label": "Examination Name"
+  },
+  {
+   "fieldname": "report_time",
+   "fieldtype": "Time",
+   "label": "Examination Time"
+  },
+  {
+   "fieldname": "accession_number",
+   "fieldtype": "Data",
+   "label": "Accession Number"
+  },
+  {
+   "fieldname": "referring_doctor",
+   "fieldtype": "Data",
+   "label": "Referring Doctor"
+  },
+  {
+   "fieldname": "verification_url",
+   "fieldtype": "Data",
+   "label": "Report Verification URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "layout_snapshot",
+   "fieldtype": "Long Text",
+   "label": "Saved Report Layout",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "authorization_status",
+   "fieldtype": "Select",
+   "options": "Draft\nAuthorized",
+   "default": "Draft",
+   "label": "Authorization Status",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "report_version",
+   "fieldtype": "Int",
+   "label": "Report Version",
+   "default": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_by",
+   "fieldtype": "Link",
+   "options": "Doctor",
+   "label": "Signing Doctor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "authorized_at",
+   "fieldtype": "Datetime",
+   "label": "Authorized At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "authorization_record",
+   "fieldtype": "Link",
+   "options": "Report Authorization",
+   "label": "Authorization Record",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "revised_from",
+   "fieldtype": "Link",
+   "options": "Clinic Report",
+   "label": "Revises Report",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_by",
+   "fieldtype": "Link",
+   "options": "Clinic Report",
+   "label": "Amended By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amendment_reason",
+   "fieldtype": "Small Text",
+   "label": "Amendment Reason",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-26 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Clinic Management",
+ "name": "Clinic Report",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Clinic Owner",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Clinic Doctor",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "patient_name,doctor_name",
+ "sort_field": "report_date",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "patient_name",
+ "track_changes": 1
+}

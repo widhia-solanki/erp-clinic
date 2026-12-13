@@ -1,0 +1,149 @@
+# Clinic Management: slim Frappe stack (docs/PLAN.md section 6).
+# Works the same on Windows (Docker Desktop + WSL 2), macOS and Linux:
+#   docker compose up -d        then open http://localhost:8080
+name: myerp-clinic
+
+x-app-image: &app_image
+  image: myerp-clinic:local
+  build:
+    context: .
+    dockerfile: Dockerfile
+    args:
+      FRAPPE_IMAGE_VERSION: ${FRAPPE_IMAGE_VERSION:-v15.124.0}
+
+x-app-volumes: &app_volumes
+  - sites:/home/frappe/frappe-bench/sites
+  - logs:/home/frappe/frappe-bench/logs
+
+services:
+  db:
+    image: mariadb:10.6
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --skip-innodb-read-only-compressed
+      - --innodb-buffer-pool-size=${DB_BUFFER_POOL:-256M}
+      - --max-connections=60
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - db-data:/var/lib/mysql
+
+  # One Redis: cache in db 0, background-job queue in db 1.
+  redis:
+    image: redis:7.2-alpine
+    restart: unless-stopped
+    # No eviction policy: the job queue shares this server and must not lose jobs.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  configurator:
+    <<: *app_image
+    restart: "no"
+    entrypoint: ["bash", "-c"]
+    command:
+      - >
+        ls -1 apps > sites/apps.txt;
+        bench set-config -g db_host db;
+        bench set-config -gp db_port 3306;
+        bench set-config -g redis_cache redis://redis:6379/0;
+        bench set-config -g redis_queue redis://redis:6379/1;
+        bench set-config -g redis_socketio redis://redis:6379/1;
+        bench set-config -gp socketio_port 9000;
+        bench set-config -gp disable_async 1;
+    volumes: *app_volumes
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  create-site:
+    <<: *app_image
+    restart: "no"
+    entrypoint: ["bash", "-c"]
+    command:
+      - >
+        wait-for-it -t 120 db:3306;
+        wait-for-it -t 120 redis:6379;
+        if [ -d "sites/$$SITE_NAME" ]; then
+          echo "Site $$SITE_NAME exists, running migrate";
+          bench --site "$$SITE_NAME" migrate;
+          exit 0;
+        fi;
+        bench new-site "$$SITE_NAME"
+        --mariadb-user-host-login-scope=%
+        --admin-password="$$ADMIN_PASSWORD"
+        --db-root-username=root
+        --db-root-password="$$DB_ROOT_PASSWORD"
+        --install-app clinic_management
+        --set-default;
+    environment:
+      SITE_NAME: ${SITE_NAME:-clinic.localhost}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes: *app_volumes
+    depends_on:
+      configurator:
+        condition: service_completed_successfully
+
+  backend:
+    <<: *app_image
+    restart: unless-stopped
+    command:
+      - /home/frappe/frappe-bench/env/bin/gunicorn
+      - --chdir=/home/frappe/frappe-bench/sites
+      - --bind=0.0.0.0:8000
+      - --workers=${GUNICORN_WORKERS:-1}
+      - --threads=${GUNICORN_THREADS:-4}
+      - --worker-class=gthread
+      - --worker-tmp-dir=/dev/shm
+      - --timeout=120
+      - --preload
+      - frappe.app:application
+    volumes: *app_volumes
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+
+  # One worker for every queue. No scheduler container: nothing in the app is scheduled yet.
+  worker:
+    <<: *app_image
+    restart: unless-stopped
+    command: ["bench", "worker", "--queue", "short,default,long"]
+    volumes: *app_volumes
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+
+  frontend:
+    <<: *app_image
+    restart: unless-stopped
+    command: ["nginx-entrypoint.sh"]
+    environment:
+      BACKEND: backend:8000
+      # No websocket container (realtime is off via disable_async); nginx still needs an upstream.
+      SOCKETIO: backend:8000
+      FRAPPE_SITE_NAME_HEADER: ${SITE_NAME:-clinic.localhost}
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: 120
+      CLIENT_MAX_BODY_SIZE: 20m
+    volumes: *app_volumes
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  db-data:
+  sites:
+  logs:
