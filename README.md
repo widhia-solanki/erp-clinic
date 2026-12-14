@@ -4,6 +4,8 @@
 
 Open-source clinic management software built with Frappe and Vue. Manage patient records, appointments, service pricing, and referrals, and create diagnostic reports with reusable templates, PDF export, and doctor authorization.
 
+**[Copy the AI setup prompt](docs/SETUP.md#copy-this-setup-prompt)** · [Manual Docker setup](docs/SETUP.md#manual-setup)
+
 ## Clinic workspace
 
 ![Patient registry with four fictional records and the clinic navigation](docs/screenshots/clinic-patients.png)
@@ -42,8 +44,19 @@ All screenshots use fictional records.
 
 ## Run locally
 
+Paste this prompt into a coding assistant with terminal access.
+
+```text
+Set up https://github.com/widhia-solanki/erp-clinic.git locally.
+Clone or reuse the repository and follow docs/SETUP.md. Preserve existing
+data and credentials. Start Docker Compose, check the API and clinic page,
+and give me the local URL and sign-in instructions without printing secrets.
+```
+
+For manual setup, follow the [Docker guide](docs/SETUP.md#manual-setup).
+
 1. Copy `.env.example` to `.env` and set unique values for `ADMIN_PASSWORD` and `DB_ROOT_PASSWORD`.
-2. Run `docker compose up -d` from the repository root.
+2. Run `docker compose up -d --build` from the repository root.
 3. Open [the clinic workspace](http://localhost:8080/clinic) and sign in as `Administrator` using the password you set.
 
 See the [setup guide](docs/SETUP.md), [backend documentation](docs/BACKEND.md), and [report builder guide](docs/REPORT-BUILDER.md) for more details.
